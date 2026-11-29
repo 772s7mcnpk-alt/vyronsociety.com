@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="it" data-lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Omnia Impianti | Anteprima del nuovo sito, a cura di VYRON</title>
+<meta name="description" content="Anteprima del nuovo sito di Omnia Impianti realizzata da VYRON.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F4F7;--ink:#0B1424;--muted:#4A5568;--line:#CBD3DC;--surface:#FFFFFF;--hero:#0C1A14;--heroInk:#EAF2FA;--accent:#4CC38A;--onAccent:#0A0F18;--accentText:#4CC38A;--panel:#0C1A14;--panelInk:#EAF2FA;--good:#4CC38A;--star:#FFC93C;--fd:'Chakra Petch',system-ui,sans-serif;--fb:'IBM Plex Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html[data-lang=it] .e,html[data-lang=en] .i{display:none}
+body{font-family:var(--fb);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* VYRON concept bar */
+.vbar{position:sticky;top:0;z-index:50;background:#000;color:#fff;font:500 13px/1.35 system-ui,-apple-system,Segoe UI,sans-serif;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:9px 20px}
+.vbar p{opacity:.92}
+.vbar strong{color:#D4FF3A;font-weight:700;letter-spacing:.02em}
+.lang{display:flex;border:1px solid #444;border-radius:99px;overflow:hidden;flex:none}
+.lang button{background:none;border:0;color:#bbb;font:600 12px system-ui,sans-serif;padding:5px 11px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#D4FF3A;color:#000}
+
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 38px);display:grid;align-items:end;overflow:hidden;background:var(--hero);color:var(--heroInk)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--hero) 8%,color-mix(in srgb,var(--hero) 70%,transparent) 42%,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;padding:120px 0 72px}
+.hero h1{font-family:var(--fd);font-weight:700;font-size:clamp(48px,9vw,168px);line-height:.92;letter-spacing:-0.01em;max-width:12ch;}
+.hero .lede{font-size:clamp(18px,2vw,22px);max-width:34em;margin-top:22px;opacity:.9}
+.rating{display:inline-flex;gap:10px;align-items:center;margin-top:22px;font-size:15px;padding:7px 14px 7px 10px;border-radius:99px;background:rgba(255,255,255,.1);backdrop-filter:blur(6px)}
+.rating .stars{color:var(--star);letter-spacing:2px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:2px;font:600 16px var(--fb);text-decoration:none;cursor:pointer;border:2px solid transparent}
+.btn.primary{background:var(--accent);color:var(--onAccent)}
+.btn.ghost{border-color:currentColor;background:transparent;color:inherit}
+.btn.full{width:100%}
+
+section{padding:96px 0}
+h2{font-family:var(--fd);font-weight:700;font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-0.01em;max-width:18ch}
+.intro{max-width:38em;margin-top:16px;color:var(--muted)}
+
+/* services */
+.svc ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0;margin-top:48px;border-top:2px solid var(--ink)}
+.svc li{padding:26px 24px 30px 0;border-bottom:1px solid var(--line)}
+.svc h3{font-family:var(--fd);font-size:21px;font-weight:700;line-height:1.2}
+.svc p{margin-top:8px;color:var(--muted);font-size:16px}
+.stats{list-style:none;display:flex;flex-wrap:wrap;gap:36px;margin-top:40px}
+.stats b{display:block;font-family:var(--fd);font-size:44px;line-height:1;color:var(--accentText)}
+.stats span{font-size:15px;color:var(--muted)}
+
+/* fixes */
+.fixes{background:var(--panel);color:var(--panelInk)}
+.fixes .intro{color:inherit;opacity:.8}
+.fixes ol{list-style:none;margin-top:48px;display:grid;gap:14px}
+.fix{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.fix>div{padding:20px 24px}
+.was{background:rgba(255,80,60,.13);border-left:4px solid #E5483B}
+.now{background:rgba(255,255,255,.08);border-left:4px solid var(--good)}
+.tag{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.was .tag{color:#FF8A7A} .now .tag{color:var(--good)}
+
+.fixes .src{margin-top:22px;font-size:14px;opacity:.7}
+
+/* form */
+.book .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start}
+.req{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--surface);padding:28px;border-radius:16px;border:1px solid var(--line)}
+.req label,.req fieldset{display:grid;gap:6px;font-size:14px;font-weight:600;border:0}
+.req legend{margin-bottom:6px}
+.req .full{grid-column:1/-1}
+.req input,.req select,.req textarea{font:400 16px var(--fb);padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 15px var(--fb);padding:10px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--onAccent);border-color:var(--accent)}
+.demo-note{grid-column:1/-1;font-size:14px;padding:12px 14px;border-radius:8px;background:var(--panel);color:var(--panelInk)}
+
+/* reviews + contact */
+.rev{display:flex;flex-wrap:wrap;gap:40px;align-items:end;justify-content:space-between;border-top:2px solid var(--ink);padding-top:40px;margin-top:8px}
+.rev .big{font-family:var(--fd);font-size:clamp(72px,11vw,140px);line-height:.85;font-weight:800;color:var(--accentText)}
+.rev .stars{color:var(--star);font-size:26px;letter-spacing:4px}
+.contact dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 28px;margin-top:32px;font-size:18px}
+.contact dt{color:var(--muted)}
+.contact .btn{margin-top:28px}
+
+/* VYRON footer */
+.vfoot{background:#000;color:#eee;padding:72px 0 48px;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.vfoot h2{font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:800;color:#fff;font-size:clamp(28px,3.6vw,40px)}
+.vfoot p{max-width:40em;margin-top:14px;color:#bbb}
+.vfoot .btn.primary{background:#D4FF3A;color:#000;border-radius:99px}
+.vfoot .btn.ghost{border-radius:99px;color:#fff}
+.vfoot .sig{margin-top:36px;font-size:14px;color:#888}
+.vfoot .ctas a{font-family:inherit}
+.sticky-call{display:none}
+
+@media (max-width:760px){
+  section{padding:68px 0}
+  .fix{grid-template-columns:1fr}
+  .book .grid{grid-template-columns:1fr;gap:32px}
+  .req{grid-template-columns:1fr;padding:20px}
+  .vbar{font-size:12px;padding:8px 14px}
+  .sticky-call{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:40;min-height:54px;align-items:center;justify-content:center;border-radius:12px;background:var(--accent);color:var(--onAccent);font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  body{padding-bottom:78px}
+  .hero .ctas .btn.ghost{display:none}
+  .hero .wrap{padding-bottom:112px}
+  .contact dl{grid-template-columns:1fr;gap:2px}
+  .contact dd{margin-bottom:12px}
+}
+</style>
+</head>
+<body>
+<div class="vbar" role="note">
+  <p><strong>VYRON</strong> &nbsp;<span class="i">Anteprima creata per Omnia Impianti. Non è il sito ufficiale.</span><span class="e" lang="en">A preview made for Omnia Impianti. Not the official website.</span></p>
+  <div class="lang" role="group" aria-label="Lingua / Language">
+    <button type="button" data-l="it" aria-pressed="true">IT</button><button type="button" data-l="en" aria-pressed="false">EN</button>
+  </div>
+</div>
+
+<header class="hero">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Omnia Impianti</h1>
+    <p class="lede"><span class="i">Impianti elettrici e tecnologici per condomini, stabili residenziali e commerciali a Milano, con l'esperienza dei soci fondatori dagli anni '80.</span><span class="e" lang="en">Electrical and technology systems for apartment blocks, residential and commercial buildings in Milan, with founders' experience going back to the 1980s.</span></p>
+    <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span><span>3,8 <span class="i">su</span><span class="e" lang="en">from</span> 50 <span class="i">recensioni Google</span><span class="e" lang="en">Google reviews</span></span></p>
+    <div class="ctas">
+      <a class="btn primary" href="#richiesta"><span class="i">Richiedi un preventivo</span><span class="e" lang="en">Request a quote</span></a>
+      <a class="btn ghost" href="tel:+39026070555"><span class="i">Chiama</span><span class="e" lang="en">Call</span>&nbsp;02 607 0555</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="svc" id="servizi">
+  <div class="wrap">
+    <h2><span class="i">Efficienza ed eccellenza per il tuo stabile</span><span class="e" lang="en">Efficiency and excellence for your building</span></h2>
+    <p class="intro"><span class="i">Lavoriamo per gli edifici pensando a chi li abita.</span><span class="e" lang="en">We work on buildings with the people who live in them in mind.</span></p>
+    
+    <ul>
+<li><h3><span class="i">TV e antenne</span><span class="e" lang="en">TV and aerials</span></h3><p><span class="i">Impianti centralizzati.</span><span class="e" lang="en">Centralised systems.</span></p></li>
+<li><h3><span class="i">Citofonia</span><span class="e" lang="en">Intercoms</span></h3><p><span class="i">Impianti condominiali.</span><span class="e" lang="en">Building systems.</span></p></li>
+<li><h3><span class="i">Cancelli e porte automatiche</span><span class="e" lang="en">Automatic gates and doors</span></h3><p><span class="i">Installazione e assistenza.</span><span class="e" lang="en">Installation and servicing.</span></p></li>
+<li><h3><span class="i">Elettricità e illuminazione</span><span class="e" lang="en">Electrics and lighting</span></h3><p><span class="i">Parti comuni e appartamenti.</span><span class="e" lang="en">Common areas and flats.</span></p></li>
+<li><h3><span class="i">Videosorveglianza</span><span class="e" lang="en">CCTV</span></h3><p><span class="i">Sicurezza dello stabile.</span><span class="e" lang="en">Building security.</span></p></li>
+    </ul>
+    
+  </div>
+</section>
+
+<section class="fixes" id="cosa-cambia">
+  <div class="wrap">
+    <h2><span class="i">Cosa abbiamo sistemato rispetto a oggi</span><span class="e" lang="en">What we fixed compared with today</span></h2>
+    <p class="intro"><span class="i">Amministratori e aziende vi confrontano online: ecco cosa trovano oggi.</span><span class="e" lang="en">Property managers and companies compare you online: here's what they find today.</span></p>
+    <ol>
+<li class="fix">
+  <div class="was"><span class="tag"><span class="i">Oggi</span><span class="e" lang="en">Today</span></span><p><span class="i">In homepage non c'è un modulo per chiedere un preventivo o un intervento.</span><span class="e" lang="en">There's no form on the homepage to ask for a quote or a job.</span></p></div>
+  <div class="now"><span class="tag"><span class="i">In questa versione</span><span class="e" lang="en">In this version</span></span><p><span class="i">Richiesta per amministratori in un minuto, con indirizzo dello stabile.</span><span class="e" lang="en">A request form for property managers, with the building address.</span></p></div>
+</li>
+<li class="fix">
+  <div class="was"><span class="tag"><span class="i">Oggi</span><span class="e" lang="en">Today</span></span><p><span class="i">Su Google la media è 3,8 su 50 recensioni: poche per la vostra dimensione.</span><span class="e" lang="en">On Google your average is 3.8 from 50 reviews: few for your size.</span></p></div>
+  <div class="now"><span class="tag"><span class="i">In questa versione</span><span class="e" lang="en">In this version</span></span><p><span class="i">Un sistema per raccogliere recensioni dai clienti soddisfatti.</span><span class="e" lang="en">A system to collect reviews from happy clients.</span></p></div>
+</li>
+<li class="fix">
+  <div class="was"><span class="tag"><span class="i">Oggi</span><span class="e" lang="en">Today</span></span><p><span class="i">Il banner dei cookie è in inglese.</span><span class="e" lang="en">The cookie banner is in English.</span></p></div>
+  <div class="now"><span class="tag"><span class="i">In questa versione</span><span class="e" lang="en">In this version</span></span><p><span class="i">Tutto in italiano.</span><span class="e" lang="en">Everything in Italian.</span></p></div>
+</li>
+    </ol>
+    <p class="src"><span class="i">Controlli fatti da VYRON il 29 novembre 2026 sul sito attuale e sul profilo Google di Omnia Impianti.</span><span class="e" lang="en">Checks made by VYRON on 29 November 2026 on Omnia Impianti's current website and Google profile.</span></p>
+  </div>
+</section>
+
+<section class="book" id="richiesta">
+  <div class="wrap grid">
+    <div>
+      <h2><span class="i">Preventivo per il tuo stabile</span><span class="e" lang="en">Quote for your building</span></h2>
+      <p class="intro"><span class="i">Ti rispondiamo entro poche ore con i prossimi passi.</span><span class="e" lang="en">We'll get back to you within a few hours with next steps.</span></p>
+    </div>
+    <form class="req" novalidate>
+<label for="n"><span><span class="i">Nome e cognome</span><span class="e" lang="en">Full name</span></span><input id="n" name="n" type="text" autocomplete="off"></label>
+<label for="p"><span><span class="i">Telefono</span><span class="e" lang="en">Phone</span></span><input id="p" name="p" type="tel" autocomplete="off"></label>
+<label for="s"><span><span class="i">Di cosa hai bisogno</span><span class="e" lang="en">What you need</span></span><select id="s" name="s"><option>TV e antenne</option><option>Citofonia</option><option>Cancelli automatici</option><option>Elettricità e illuminazione</option><option>Videosorveglianza</option></select></label>
+<label for="a"><span><span class="i">Indirizzo dello stabile</span><span class="e" lang="en">Building address</span></span><input id="a" name="a" type="text" autocomplete="off"></label>
+<label class="full" for="m"><span><span class="i">Descrivi brevemente (puoi allegare foto nel sito definitivo)</span><span class="e" lang="en">Brief description (photo upload on the live site)</span></span><textarea id="m" name="m" rows="3"></textarea></label>
+<button class="btn primary full" type="submit"><span class="i">Invia la richiesta</span><span class="e" lang="en">Send request</span></button>
+<p class="demo-note" role="status" hidden><span class="i">Questa è una demo: nel sito definitivo la richiesta arriva subito via email e WhatsApp a Omnia Impianti, e il cliente riceve una conferma.</span><span class="e" lang="en">This is a demo: on the live site the request goes straight to Omnia Impianti by email and WhatsApp, and the customer gets a confirmation.</span></p>
+</form>
+  </div>
+</section>
+
+<section class="contact" id="contatti">
+  <div class="wrap">
+    <div class="rev">
+      <div><p class="big">3,8</p><p class="stars" aria-hidden="true">★★★★★</p></div>
+      <p style="max-width:26em"><span class="i">50 clienti hanno lasciato una recensione su Google. Nel sito definitivo mostriamo le più recenti, collegate al vostro profilo.</span><span class="e" lang="en">50 customers have left a Google review. On the live site we show the latest ones, linked to your profile.</span></p>
+    </div>
+    <h2 style="margin-top:72px"><span class="i">Dove siamo</span><span class="e" lang="en">Find us</span></h2>
+    <dl><dt><span class="i">Indirizzo</span><span class="e" lang="en">Address</span></dt><dd>Piazza Franco Martelli 3/5, 20162 Milano</dd><dt><span class="i">Telefono</span><span class="e" lang="en">Phone</span></dt><dd><a href="tel:+39026070555">02 607 0555</a></dd></dl>
+    <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Omnia+Impianti+Piazza+Franco+Martelli+3/5,+20162+Milano" target="_blank" rel="noopener"><span class="i">Apri in Google Maps</span><span class="e" lang="en">Open in Google Maps</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="vfoot">
+  <div class="wrap">
+    <h2><span class="i">Questo sito può essere vostro.</span><span class="e" lang="en">This website can be yours.</span></h2>
+    <p><span class="i">Lo abbiamo preparato per mostrarvi come potrebbe presentarsi Omnia Impianti online. Con i vostri testi, foto e prezzi può essere pubblicato in pochi giorni, sul vostro indirizzo attuale.</span><span class="e" lang="en">We built it to show how Omnia Impianti could look online. With your own text, photos and prices it can go live within days, on your current web address.</span></p>
+    <div class="ctas">
+      <a class="btn primary" href="tel:+393716779905"><span class="i">Chiama Adam</span><span class="e" lang="en">Call Adam</span>&nbsp;+39 371 677 9905</a>
+      <a class="btn ghost" href="mailto:vyronsociety@gmail.com?subject=Anteprima%20sito%20Omnia%20Impianti"><span class="i">Scrivici</span><span class="e" lang="en">Email us</span></a>
+    </div>
+    <p class="sig">Adam Gabriel Rupisan, <span class="i">co-fondatore di VYRON</span><span class="e" lang="en">co-founder, VYRON</span>. <a href="https://vyronsociety.com/">vyronsociety.com</a><br>© <span id="yr">2026</span> VYRON. <span class="i">Nomi, indirizzi e valutazioni appartengono a Omnia Impianti e sono tratti dalle sue pagine pubbliche.</span><span class="e" lang="en">Names, addresses and ratings belong to Omnia Impianti and are taken from its public pages.</span></p>
+  </div>
+</footer>
+<a class="sticky-call" href="tel:+39026070555"><span class="i">Chiama ora</span><span class="e" lang="en">Call now</span></a>
+
+<script>
+(function(){
+  // language
+  var root=document.documentElement, btns=document.querySelectorAll('.lang button');
+  function setLang(l){root.dataset.lang=l;root.lang=l;btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});try{localStorage.setItem('vy-lang',l)}catch(e){}}
+  btns.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l)})});
+  try{var s=localStorage.getItem('vy-lang');if(s)setLang(s)}catch(e){}
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  // demo form
+  document.querySelectorAll('.chips').forEach(function(g){g.addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;g.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});c.setAttribute('aria-pressed','true')})});
+  document.querySelectorAll('form.req').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var n=f.querySelector('.demo-note');n.hidden=false;f.querySelector('button[type=submit]').textContent=root.dataset.lang==='en'?'Request sent (demo)':'Richiesta inviata (demo)'})});
+})();
+function scene(cfg){
+  var cv=document.getElementById('scene'); if(!cv) return;
+  var cx=cv.getContext('2d'), W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2);
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mx=0,my=0,scrollY=0;
+  function resize(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);}
+  window.addEventListener('resize',resize);resize();
+  window.addEventListener('pointermove',function(e){mx=(e.clientX/W-.5);my=(e.clientY/H-.5);});
+  window.addEventListener('scroll',function(){scrollY=window.scrollY;},{passive:true});
+  var C=cfg.colors;
+  function rot(p,ax,ay,az){var x=p[0],y=p[1],z=p[2],c,s,t;
+    c=Math.cos(ax);s=Math.sin(ax);t=y*c-z*s;z=y*s+z*c;y=t;
+    c=Math.cos(ay);s=Math.sin(ay);t=x*c+z*s;z=-x*s+z*c;x=t;
+    c=Math.cos(az);s=Math.sin(az);t=x*c-y*s;y=x*s+y*c;x=t;return [x,y,z];}
+  function proj(p,ox,oy,sc){var f=sc/(p[2]+4);return [ox+p[0]*f,oy+p[1]*f,f];}
+
+  // ---------- geometry per mode ----------
+  var pts=[],lines=[],parts=[],i,j,k;
+  var mode=cfg.mode;
+  if(mode==='wheel'){
+    // rim rings + spokes + tread
+    var R=1.25, r2=.95, hub=.22, N=96;
+    function ring(rad,z,n){var a=[];for(var q=0;q<n;q++){var t=q/n*Math.PI*2;a.push([Math.cos(t)*rad,Math.sin(t)*rad,z]);}return a;}
+    var rings=[ring(R,-.28,N),ring(R,.28,N),ring(r2,-.2,N),ring(r2,.2,N),ring(hub,-.12,24),ring(hub,.12,24),ring(1.55,-.42,N),ring(1.55,.42,N),ring(1.62,0,N)];
+    rings.forEach(function(rg,ri){for(var q=0;q<rg.length;q++){lines.push([rg[q],rg[(q+1)%rg.length],ri>=6?1:0]);}});
+    for(var q=0;q<N;q+=4){lines.push([rings[6][q],rings[8][q],1]);lines.push([rings[8][q],rings[7][q],1]);}
+    for(var s=0;s<10;s++){var t=s/10*Math.PI*2,t2=t+.12;lines.push([[Math.cos(t)*hub,Math.sin(t)*hub,0],[Math.cos(t2)*r2,Math.sin(t2)*r2,.15],2]);}
+  }
+  if(mode==='pipes'){
+    for(i=0;i<7;i++){var path=[];var off=i*.9,amp=.25+.1*(i%3);for(j=0;j<=80;j++){var u=j/80;path.push([(u-.5)*7,Math.sin(u*6+off)*amp+(i-3)*.42,Math.cos(u*4+off)*.6]);}
+      pts.push(path);}
+    for(i=0;i<220;i++)parts.push({p:Math.floor(Math.random()*7),u:Math.random(),v:.0015+Math.random()*.003});
+  }
+  if(mode==='circuit'){
+    var G=9;var nodes=[];for(i=0;i<G;i++)for(j=0;j<G;j++){nodes.push([(i-(G-1)/2)*.6,(j-(G-1)/2)*.6,0]);}
+    pts=nodes;
+    for(i=0;i<G;i++)for(j=0;j<G;j++){var id=i*G+j;if(i<G-1&&Math.random()<.62)lines.push([id,id+G]);if(j<G-1&&Math.random()<.62)lines.push([id,id+1]);}
+    for(i=0;i<26;i++)parts.push({e:Math.floor(Math.random()*lines.length),u:Math.random(),v:.008+Math.random()*.014});
+  }
+  if(mode==='embers'){
+    for(i=0;i<260;i++)parts.push({x:(Math.random()-.5)*6,y:Math.random()*4-2,z:(Math.random()-.5)*4,v:.004+Math.random()*.012,s:Math.random(),ph:Math.random()*6});
+  }
+  if(mode==='pole'){ /* drawn procedurally */ }
+
+  var T0=performance.now();
+  function frame(now){
+    var tt=(now-T0)/1000; if(reduce) tt=2;
+    cx.clearRect(0,0,W,H);
+    var sc=Math.min(W,H)*(cfg.scale||1.1), ox=W*(cfg.ox||.68), oy=H*(cfg.oy||.45);
+    if(W<760){ox=W*.5;oy=H*.3;sc=Math.min(W,H)*.95*(cfg.scale||1.1);}
+    var sp=scrollY/ Math.max(H,1);
+    if(mode==='wheel'){
+      var ax=.35+my*.3+sp*.6, ay=-.55+mx*.5+sp*.8, az=tt*.35;
+      cx.lineCap='round';
+      for(i=0;i<lines.length;i++){var L=lines[i];var a=proj(rot(L[0],ax,ay,az),ox,oy,sc),b=proj(rot(L[1],ax,ay,az),ox,oy,sc);
+        cx.strokeStyle=L[2]===1?C.b:(L[2]===2?C.a:C.c);cx.globalAlpha=Math.min(1,.25+(a[2]/sc)*3);cx.lineWidth=L[2]===2?2.2:1.1;
+        cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();}
+      cx.globalAlpha=1;
+    }
+    if(mode==='pipes'){
+      var ax=.25+my*.2, ay=-.35+mx*.35+sp*.5;
+      for(i=0;i<pts.length;i++){cx.beginPath();for(j=0;j<pts[i].length;j++){var q=proj(rot(pts[i][j],ax,ay,0),ox,oy,sc);if(j)cx.lineTo(q[0],q[1]);else cx.moveTo(q[0],q[1]);}
+        cx.strokeStyle=i<3?C.a:C.c;cx.globalAlpha=.22;cx.lineWidth=10;cx.stroke();cx.globalAlpha=.7;cx.lineWidth=1.4;cx.stroke();}
+      for(i=0;i<parts.length;i++){var P=parts[i];if(!reduce)P.u=(P.u+P.v)%1;var path=pts[P.p];var idx=P.u*(path.length-1),j0=Math.floor(idx),f=idx-j0,A=path[j0],B=path[Math.min(j0+1,path.length-1)];
+        var q=proj(rot([A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f,A[2]+(B[2]-A[2])*f],ax,ay,0),ox,oy,sc);
+        cx.fillStyle=P.u<.5?C.b:C.a;cx.globalAlpha=.9;cx.beginPath();cx.arc(q[0],q[1],1.2+q[2]/sc*6,0,6.3);cx.fill();}
+      cx.globalAlpha=1;
+    }
+    if(mode==='circuit'){
+      var ax=-.95+my*.25-sp*.3, ay=0+mx*.3, az=.6+tt*.05;
+      var pp=pts.map(function(p){return proj(rot(p,ax,ay,az),ox,oy,sc);});
+      cx.lineWidth=1.2;
+      for(i=0;i<lines.length;i++){var a=pp[lines[i][0]],b=pp[lines[i][1]];cx.strokeStyle=C.c;cx.globalAlpha=.35;cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();}
+      cx.globalAlpha=.9;for(i=0;i<pp.length;i++){cx.fillStyle=C.c;cx.beginPath();cx.arc(pp[i][0],pp[i][1],1.6,0,6.3);cx.fill();}
+      for(i=0;i<parts.length;i++){var P=parts[i];if(!reduce){P.u+=P.v;if(P.u>1){P.u=0;P.e=Math.floor(Math.random()*lines.length);}}
+        var a=pp[lines[P.e][0]],b=pp[lines[P.e][1]],x=a[0]+(b[0]-a[0])*P.u,y=a[1]+(b[1]-a[1])*P.u;
+        var g=cx.createRadialGradient(x,y,0,x,y,16);g.addColorStop(0,C.a);g.addColorStop(1,'rgba(0,0,0,0)');cx.globalAlpha=1;cx.fillStyle=g;cx.beginPath();cx.arc(x,y,16,0,6.3);cx.fill();
+        cx.strokeStyle=C.a;cx.lineWidth=2;cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(x,y);cx.stroke();cx.lineWidth=1.2;}
+      cx.globalAlpha=1;
+    }
+    if(mode==='embers'){
+      // oven mouth glow
+      var gx=ox,gy=H*(W<760?.42:.62),gr=Math.min(W,H)*.55;
+      var g=cx.createRadialGradient(gx,gy,0,gx,gy,gr);g.addColorStop(0,C.a);g.addColorStop(.35,C.b);g.addColorStop(1,'rgba(0,0,0,0)');
+      cx.globalAlpha=.55+.08*Math.sin(tt*3);cx.fillStyle=g;cx.beginPath();cx.arc(gx,gy,gr,0,6.3);cx.fill();
+      var ay=mx*.4+sp*.4;
+      for(i=0;i<parts.length;i++){var P=parts[i];if(!reduce){P.y-=P.v;P.x+=Math.sin(tt*1.3+P.ph)*.003;if(P.y<-2.4){P.y=2.2;P.x=(Math.random()-.5)*6;}}
+        var q=proj(rot([P.x,P.y,P.z],.1,ay,0),gx,gy,sc);var fl=.5+.5*Math.sin(tt*6+P.ph);
+        cx.globalAlpha=Math.max(0,Math.min(1,(P.y+2.4)/2))*(.4+.6*fl);cx.fillStyle=P.s>.6?C.c:C.a;cx.beginPath();cx.arc(q[0],q[1],(.6+P.s*1.6)*q[2]/sc*4,0,6.3);cx.fill();}
+      cx.globalAlpha=1;
+    }
+    if(mode==='pole'){
+      // rotating barber pole: cylinder with helical stripes, drawn as slices
+      var cxp=ox, top=H*.1, bot=H*.9, rad=Math.min(W*.09,70)*(W<760?.8:1.2), turns=3.2, ph=tt*.9+sp*4;
+      if(W<760){top=H*.07;bot=H*.34;cxp=W*.84;rad=Math.min(rad,30);}
+      var hgt=bot-top, slices=Math.floor(hgt/2);
+      // body
+      for(var s2=0;s2<slices;s2++){var y=top+s2*(hgt/slices),v=s2/slices;
+        for(var st=0;st<3;st++){
+          var base=(v*turns*Math.PI*2)+ph+st*(Math.PI*2/3);
+          var x0=Math.sin(base)*rad, x1=Math.sin(base+Math.PI/3)*rad, c0=Math.cos(base), c1=Math.cos(base+Math.PI/3);
+          if(c0<0&&c1<0) continue;
+          cx.fillStyle=st===0?C.a:(st===1?C.c:C.b);
+          cx.globalAlpha=.55+.45*Math.max(c0,c1,0);
+          var xa=Math.min(x0,x1),xb=Math.max(x0,x1);cx.fillRect(cxp+xa,y,xb-xa+1,hgt/slices+1);
+        }}
+      cx.globalAlpha=1;
+      // glass highlight + caps
+      var hg=cx.createLinearGradient(cxp-rad,0,cxp+rad,0);hg.addColorStop(0,'rgba(0,0,0,.35)');hg.addColorStop(.35,'rgba(255,255,255,.18)');hg.addColorStop(.5,'rgba(255,255,255,0)');hg.addColorStop(1,'rgba(0,0,0,.45)');
+      cx.fillStyle=hg;cx.fillRect(cxp-rad,top,rad*2,hgt);
+      cx.fillStyle=C.d;cx.fillRect(cxp-rad-8,top-18,rad*2+16,18);cx.fillRect(cxp-rad-8,bot,rad*2+16,18);
+      cx.beginPath();cx.arc(cxp,top-18,rad*.7,Math.PI,0);cx.fill();
+    }
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+scene({"mode": "circuit", "colors": {"a": "#4CC38A", "c": "#9AA7B8"}, "scale": 1.15, "ox": 0.7, "oy": 0.5});
+</script>
+</body>
+</html>
