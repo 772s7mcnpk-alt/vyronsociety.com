@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cesar Palace · Roma — Anteprima VYRON</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--h1:#171417;--h2:#33283a;--acc:#d9b8e0;--ink:#f4efe6;--mute:rgba(244,239,230,.62);--line:rgba(244,239,230,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#0b0b0a;color:var(--ink);font:300 16px/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.ribbon{position:fixed;top:0;left:0;right:0;z-index:50;background:#000;color:#c8ff2e;font:500 11px/1 Inter;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:9px 12px}
+.ribbon span{color:#fff;opacity:.7}
+nav{position:fixed;top:29px;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;transition:background .4s}
+nav.solid{background:rgba(11,11,10,.86);backdrop-filter:blur(12px)}
+.logo{font:500 22px/1 'Cormorant Garamond',serif;letter-spacing:.04em}
+nav .links{display:flex;gap:28px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+nav .links a{text-decoration:none;opacity:.8}
+nav .links a:hover{opacity:1;color:var(--acc)}
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;display:flex;align-items:flex-end;padding:0 5vw 12vh;background:radial-gradient(120% 90% at 70% 20%,var(--h2),var(--h1) 60%,#070706)}
+.glow{position:absolute;inset:-20%;background:radial-gradient(40% 35% at 30% 40%,color-mix(in srgb,var(--acc) 38%,transparent),transparent 70%),radial-gradient(30% 30% at 75% 65%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%);filter:blur(30px);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(6%,-4%) scale(1.08)}}
+.grain{position:absolute;inset:0;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.lines{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(20vw - 1px),var(--line) calc(20vw - 1px) 20vw);mask:linear-gradient(#000,transparent 85%)}
+.hero-in{position:relative;max-width:1100px}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--acc);margin-bottom:22px;opacity:0;animation:up 1s .2s forwards}
+h1{font:400 clamp(56px,11vw,150px)/.92 'Cormorant Garamond',serif;letter-spacing:-.01em;opacity:0;animation:up 1.2s .4s forwards}
+h1 em{font-style:italic;color:var(--acc)}
+.lede{max-width:520px;margin-top:28px;font-size:18px;color:var(--mute);opacity:0;animation:up 1s .8s forwards}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px;opacity:0;animation:up 1s 1s forwards}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:99px;background:var(--acc);color:#0b0b0a;text-decoration:none;font-weight:500;font-size:14px;letter-spacing:.04em;transition:transform .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.scroll{position:absolute;right:5vw;bottom:12vh;font-size:11px;letter-spacing:.3em;text-transform:uppercase;writing-mode:vertical-rl;color:var(--mute)}
+section{padding:16vh 5vw;position:relative}
+.wrap{max-width:1180px;margin:0 auto}
+.k{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--acc);margin-bottom:18px}
+h2{font:400 clamp(38px,6vw,76px)/1 'Cormorant Garamond',serif;max-width:900px}
+h2 em{font-style:italic;color:var(--acc)}
+.intro{display:grid;grid-template-columns:1.2fr 1fr;gap:8vw;align-items:end}
+.intro p{color:var(--mute);font-size:17px}
+.rating{display:flex;gap:16px;align-items:center;margin-top:34px;font-size:13px;color:var(--mute);line-height:1.4}
+.rating .big{font:400 54px/1 'Cormorant Garamond',serif;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:9vh}
+.card{background:#0b0b0a;padding:44px 34px 40px;min-height:360px;display:flex;flex-direction:column;justify-content:space-between;transition:background .5s}
+.card:hover{background:color-mix(in srgb,var(--h2) 60%,#0b0b0a)}
+.card .num{font:400 15px 'Cormorant Garamond',serif;color:var(--acc)}
+.card h3{font:400 34px/1.05 'Cormorant Garamond',serif;margin:auto 0 14px}
+.card p{color:var(--mute);font-size:15px}
+.ph{aspect-ratio:16/7;margin-top:9vh;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px;letter-spacing:.2em;text-transform:uppercase;background:linear-gradient(135deg,color-mix(in srgb,var(--h2) 50%,transparent),transparent)}
+.loc{display:grid;grid-template-columns:1fr 1.3fr;gap:5vw;align-items:stretch}
+.loc .addr{font:400 30px/1.2 'Cormorant Garamond',serif;margin:26px 0}
+.loc iframe{width:100%;min-height:420px;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+.book{text-align:center;background:radial-gradient(70% 90% at 50% 100%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%)}
+.book h2{margin:0 auto}
+.book .cta{justify-content:center;opacity:1;animation:none}
+.book .tel{display:block;font:400 clamp(40px,7vw,88px)/1 'Cormorant Garamond',serif;margin:44px 0 10px;text-decoration:none}
+footer{border-top:1px solid var(--line);padding:40px 5vw;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+footer b{color:#c8ff2e;font-weight:500}
+.reveal{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.reveal.on{opacity:1;transform:none}
+@media(max-width:820px){.ribbon span{display:none}nav .links{display:none}.intro,.loc{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.card{min-height:240px}.scroll{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.eyebrow,h1,.lede,.cta,.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">Anteprima realizzata da VYRON <span>· non è il sito ufficiale della struttura</span></div>
+<nav id="nav"><div class="logo">Cesar Palace</div><div class="links"><a href="#struttura">La struttura</a><a href="#posizione">Posizione</a><a href="#prenota">Prenota</a></div></nav>
+
+<header class="hero">
+  <div class="glow"></div><div class="lines"></div><div class="grain"></div>
+  <div class="hero-in">
+    <div class="eyebrow">Ospitalità  · Roma</div>
+    <h1>Cesar Palace</h1>
+    <p class="lede">A Roma, in Via Nomentana.</p>
+    <div class="cta"><a class="btn" href="#prenota">Verifica disponibilità</a><a class="btn ghost" href="#posizione">Dove siamo</a></div>
+  </div>
+  <div class="scroll">Scopri</div>
+</header>
+
+<section id="struttura">
+  <div class="wrap">
+    <div class="intro reveal">
+      <div><div class="k">La struttura</div><h2>Un soggiorno a Roma, <em>pensato con cura.</em></h2></div>
+      <div><p>Benvenuti da Cesar Palace. Qui trovate tutto quello che serve per organizzare il vostro soggiorno: dove siamo, come contattarci e come prenotare direttamente con noi.</p></div>
+    </div>
+    <div class="cards reveal">
+      <div class="card"><div class="num">01</div><h3>Le camere</h3><p>Spazi curati per riposare dopo una giornata in città. Qui andranno le foto e la descrizione delle vostre camere.</p></div>
+      <div class="card"><div class="num">02</div><h3>La posizione</h3><p>Via Nomentana, 55, 00161 Roma. Un punto comodo per muoversi e scoprire Roma.</p></div>
+      <div class="card"><div class="num">03</div><h3>L'accoglienza</h3><p>Un contatto diretto con chi gestisce la struttura, prima e durante il soggiorno.</p></div>
+    </div>
+    <div class="ph reveal">Qui le vostre foto</div>
+  </div>
+</section>
+
+<section id="posizione">
+  <div class="wrap loc">
+    <div class="reveal"><div class="k">Posizione</div><h2>Dove <em>siamo</em></h2><div class="addr">Via Nomentana, 55, 00161 Roma</div><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Cesar%20Palace%2C%20Via%20Nomentana%2C%2055%2C%2000161%20Roma">Apri in Google Maps</a></div>
+    <iframe class="reveal" loading="lazy" title="Mappa" src="https://www.google.com/maps?q=Cesar%20Palace%2C%20Via%20Nomentana%2C%2055%2C%2000161%20Roma&output=embed"></iframe>
+  </div>
+</section>
+
+<section id="prenota" class="book">
+  <div class="wrap reveal">
+    <div class="k">Prenota</div>
+    <h2>Scriveteci o chiamateci, <em>vi rispondiamo noi.</em></h2>
+    <a class="tel" href="tel:+39064402003">06 440 2003</a>
+    <div class="cta"><a class="btn" href="tel:+39064402003">Chiama</a></div>
+  </div>
+</section>
+
+<footer><div>Cesar Palace · Via Nomentana, 55, 00161 Roma · 06 440 2003</div><div>Anteprima di sito realizzata da <b>VYRON</b> · vyronsociety.com</div></footer>
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
